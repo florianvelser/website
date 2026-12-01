@@ -1,0 +1,166 @@
+---
+layout: layouts/base.njk
+permalink: /contact.html
+pageId: contact
+title: Contact
+description: "Get in touch with Florian Velser for project inquiries, collaboration opportunities or questions."
+---
+{%- from "partials/icons.njk" import icon %}
+
+<section class="page-head">
+    <div class="container">
+        <p class="eyebrow">Contact</p>
+        <h1 class="page-head__title">Let's start a <span class="accent">conversation</span>.</h1>
+    </div>
+</section>
+
+<section class="section section--tight">
+    <div class="container contact">
+        <div class="contact__info">
+            <p class="lead">Feel free to reach out to me through the contact form. Whether you have questions or inquiries
+                about collaboration opportunities, I'm eager to hear from you.</p>
+            <p class="muted">Your feedback and messages are always valued, and I'll do my best to respond promptly. Let's connect and start a conversation!</p>
+
+            <ul class="channels">
+                {%- if site.social.email %}
+                <li>
+                    <span class="channels__icon">{{ icon("mail", 20) }}</span>
+                    <span><span class="channels__label">Email</span><a href="mailto:{{ site.social.email }}">{{ site.social.email }}</a></span>
+                </li>
+                {%- endif %}
+                {%- if site.social.linkedin %}
+                <li>
+                    <span class="channels__icon">{{ icon("linkedin", 20) }}</span>
+                    <span><span class="channels__label">LinkedIn</span><a href="{{ site.social.linkedin }}" target="_blank" rel="noopener">Connect with me</a></span>
+                </li>
+                {%- endif %}
+                {%- if site.social.github %}
+                <li>
+                    <span class="channels__icon">{{ icon("github", 20) }}</span>
+                    <span><span class="channels__label">GitHub</span><a href="{{ site.social.github }}" target="_blank" rel="noopener">{{ site.social.github | replace("https://", "") }}</a></span>
+                </li>
+                {%- endif %}
+                <li>
+                    <span class="channels__icon">{{ icon("pin", 20) }}</span>
+                    <span><span class="channels__label">Location</span>{{ site.location }} · {{ site.timezone }}</span>
+                </li>
+                {%- if site.responseTime %}
+                <li>
+                    <span class="channels__icon">{{ icon("clock", 20) }}</span>
+                    <span><span class="channels__label">Response time</span>{{ site.responseTime }}</span>
+                </li>
+                {%- endif %}
+            </ul>
+        </div>
+
+        <div class="form-card">
+            <form id="contactForm" class="form" novalidate>
+                <div class="form__row">
+                    <div class="field">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" autocomplete="name" minlength="2" placeholder="Jane Doe" required>
+                    </div>
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" autocomplete="email" placeholder="jane@company.com" required>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="6" minlength="5" placeholder="Tell me about your project, idea or question…" required></textarea>
+                </div>
+
+                <!-- Honeypot gegen einfache Bots, für Menschen unsichtbar -->
+                <div class="form__hp" aria-hidden="true">
+                    <label for="website">Leave this field empty</label>
+                    <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                </div>
+
+                <!-- ALTCHA: selbst gehosteter Spamschutz -->
+                <altcha-widget challenge="/contact-form/challenge" auto="onfocus" language="en"
+                    configuration='{"humanInteractionSignature": false}'></altcha-widget>
+                <noscript><p class="muted">Please enable JavaScript to use the form, or send me an email instead.</p></noscript>
+
+                <div class="form__footer">
+                    <p class="form__note">By sending this form you agree to the processing of your data as described in the <a href="/privacy.html">privacy policy</a>.</p>
+                    <button class="button button--solid" type="submit">
+                        <span class="button__label">Send message</span>
+                        <span class="spinner" aria-hidden="true"></span>
+                        {{ icon("arrow", 18) }}
+                    </button>
+                </div>
+            </form>
+
+            <div id="formResponse" class="form__response" role="status" aria-live="polite"></div>
+        </div>
+    </div>
+</section>
+
+<script src="/vendor/altcha.min.js" type="module"></script>
+<script>
+    (function () {
+        const form = document.getElementById('contactForm');
+        const output = document.getElementById('formResponse');
+        const button = form.querySelector('button[type="submit"]');
+
+        function showResponse(text, state) {
+            output.textContent = text;
+            output.dataset.state = state;
+        }
+
+        form.addEventListener('submit', async function (e) {
+            e.preventDefault(); // Seite nicht neu laden
+
+            if (!form.checkValidity()) {
+                form.classList.add('was-validated');
+                const firstInvalid = form.querySelector(':invalid');
+                if (firstInvalid) firstInvalid.focus();
+                showResponse('Please fill in all fields correctly.', 'error');
+                return;
+            }
+
+            const formData = new FormData(form);
+            if (!formData.get('altcha')) {
+                showResponse('Please complete the spam check and try again.', 'error');
+                return;
+            }
+
+            const data = {
+                name: formData.get('name'),
+                email: formData.get('email'),
+                message: formData.get('message'),
+                website: formData.get('website'),
+                altcha: formData.get('altcha')
+            };
+
+            button.disabled = true;
+            form.setAttribute('aria-busy', 'true');
+            showResponse('', '');
+
+            try {
+                const response = await fetch('/contact-form', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                const text = await response.text();
+                showResponse(text, response.ok ? 'success' : 'error');
+
+                if (response.ok) {
+                    form.reset();
+                    form.classList.remove('was-validated');
+                }
+            } catch (err) {
+                console.error(err);
+                showResponse('Something went wrong while sending. Please try again later.', 'error');
+            } finally {
+                // Jede Challenge ist nur einmal gültig
+                const widget = form.querySelector('altcha-widget');
+                if (widget && widget.reset) widget.reset();
+                button.disabled = false;
+                form.removeAttribute('aria-busy');
+            }
+        });
+    })();
+</script>

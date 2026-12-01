@@ -1,0 +1,156 @@
+---
+layout: layouts/base.njk
+pageId: home
+description: "Welcome to Florian's developer portfolio website. Explore a showcase of my projects, skills, and experiences in software development. Let's connect and discuss how I can contribute to your next project."
+---
+{%- from "partials/icons.njk" import icon %}
+{%- set skillCount = skills | countItems %}
+
+<section class="hero">
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="container hero__inner">
+        <div class="hero__text">
+            <p class="hero__hello rise">Hi, I'm</p>
+            <h1 class="hero__name rise">{{ site.name }}</h1>
+            <p class="hero__role rise">{{ site.role }}</p>
+            <p class="hero__lead rise">{{ site.tagline }} From responsive web apps to Python automation, IoT devices and the infrastructure that ships them.</p>
+            <div class="hero__actions rise">
+                <a class="button button--solid" href="/contact.html">Contact {{ icon("arrow", 18) }}</a>
+                <a class="button" href="/projects.html">View projects</a>
+            </div>
+        </div>
+
+        <aside class="hero__side rise" aria-label="Status">
+            <div class="oled">
+                <div class="oled__bar">
+                    <span class="oled__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="oled__host">fv@desk:~</span>
+                </div>
+                <div class="oled__screen">
+                    <p><span class="oled__prompt">$</span> whoami</p>
+                    <p class="oled__out">{{ site.name | lower }}</p>
+                    <p><span class="oled__prompt">$</span> cat focus.txt</p>
+                    <p class="oled__out">web · python · iot · devops</p>
+                    <p><span class="oled__prompt">$</span> uptime</p>
+                    <p class="oled__out">{{ site.yearsCoding }} years writing code</p>
+                    <p><span class="oled__prompt">$</span> status</p>
+                    <p class="oled__out oled__status{% if not site.availability.open %} is-busy{% endif %}"><span class="led" aria-hidden="true"></span>{{ site.availability.label }}</p>
+                    <p><span class="oled__prompt">$</span> <span class="oled__cursor" aria-hidden="true"></span></p>
+                </div>
+            </div>
+
+            <div class="rail" aria-label="Profiles">
+                <span class="rail__line" aria-hidden="true"></span>
+                {%- if site.social.github %}
+                <a class="rail__link" href="{{ site.social.github }}" target="_blank" rel="noopener" aria-label="GitHub profile">{{ icon("github", 22) }}</a>
+                {%- endif %}
+                {%- if site.social.linkedin %}
+                <a class="rail__link" href="{{ site.social.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn profile">{{ icon("linkedin", 22) }}</a>
+                {%- endif %}
+                {%- if site.social.email %}
+                <a class="rail__link" href="mailto:{{ site.social.email }}" aria-label="Email">{{ icon("mail", 22) }}</a>
+                {%- endif %}
+            </div>
+        </aside>
+    </div>
+
+    <div class="container">
+        <dl class="stats rise">
+            <div class="stats__item">
+                <dt>Years of coding</dt>
+                <dd>{{ site.yearsCoding }}</dd>
+            </div>
+            <div class="stats__item">
+                <dt>Projects shipped</dt>
+                <dd>{{ collections.projects.length }}</dd>
+            </div>
+            <div class="stats__item">
+                <dt>Technologies</dt>
+                <dd>{{ skillCount }}+</dd>
+            </div>
+            <div class="stats__item">
+                <dt>Based in</dt>
+                <dd class="stats__text">{{ site.location }}</dd>
+            </div>
+        </dl>
+    </div>
+</section>
+
+<section class="section" aria-labelledby="focus-title">
+    <div class="container">
+        <header class="section__head">
+            <p class="eyebrow"><span class="eyebrow__num">01</span>What I do</p>
+            <h2 id="focus-title" class="section__title">From the browser down to the <span class="accent">CAN-Bus</span>.</h2>
+        </header>
+        <div class="focus-grid">
+            <article class="focus reveal">
+                <span class="focus__icon">{{ icon("web", 26) }}</span>
+                <h3>Full-stack web</h3>
+                <p>Web applications and PWAs from interface design to backend, with a strong eye for clean, usable UI.</p>
+                <p class="focus__tags">JavaScript · Node.js · Vue · Angular · PHP</p>
+            </article>
+            <article class="focus reveal">
+                <span class="focus__icon">{{ icon("python", 26) }}</span>
+                <h3>Python &amp; AI</h3>
+                <p>Automation scripts, machine-learning models and LLM-powered tools that take repetitive work off your plate.</p>
+                <p class="focus__tags">Python · TensorFlow · LLM APIs</p>
+            </article>
+            <article class="focus reveal">
+                <span class="focus__icon">{{ icon("chip", 26) }}</span>
+                <h3>IoT &amp; embedded</h3>
+                <p>Software that touches hardware: microcontrollers, sensors, vehicle buses and smart-home integrations.</p>
+                <p class="focus__tags">ESP8266 · MQTT · Home Assistant</p>
+            </article>
+            <article class="focus reveal">
+                <span class="focus__icon">{{ icon("server", 26) }}</span>
+                <h3>DevOps &amp; infrastructure</h3>
+                <p>Containerised, self-hosted infrastructure with automated, security-scanned CI/CD pipelines.</p>
+                <p class="focus__tags">Docker · GitHub Actions · Traefik</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section" aria-labelledby="work-title">
+    <div class="container">
+        <header class="section__head section__head--split">
+            <div>
+                <p class="eyebrow"><span class="eyebrow__num">02</span>Selected work</p>
+                <h2 id="work-title" class="section__title">Recent projects</h2>
+            </div>
+            <a class="link-arrow" href="/projects.html">All {{ collections.projects.length }} projects {{ icon("arrow", 18) }}</a>
+        </header>
+        <div class="work-grid">
+            {%- for project in collections.featuredProjects %}
+            <a class="card reveal{% if loop.first %} card--wide{% endif %}" href="/projects.html#{{ project.fileSlug }}">
+                <div class="card__media">
+                    <img src="/{{ project.data.image }}" alt=""
+                        sizes="{% if loop.first %}(max-width: 920px) 92vw, 820px{% else %}(max-width: 920px) 92vw, 535px{% endif %}">
+                </div>
+                <div class="card__body">
+                    <p class="card__meta">{{ project.data.category }}</p>
+                    <h3 class="card__title">{{ project.data.title }}</h3>
+                    <p class="card__text">{{ project.data.description | markdownPlain | safe }}</p>
+                    {%- if project.data.stack %}
+                    <ul class="chips" aria-label="Tech stack">
+                        {%- for tech in project.data.stack %}<li>{{ tech }}</li>{% endfor %}
+                    </ul>
+                    {%- endif %}
+                    <span class="card__more">Read case study {{ icon("arrow", 16) }}</span>
+                </div>
+            </a>
+            {%- endfor %}
+        </div>
+    </div>
+</section>
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "{{ site.name }}",
+    "jobTitle": "{{ site.role }}",
+    "url": "{{ site.url }}",
+    "sameAs": [{% if site.social.github %}"{{ site.social.github }}"{% endif %}{% if site.social.linkedin %}, "{{ site.social.linkedin }}"{% endif %}]
+}
+</script>

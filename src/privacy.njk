@@ -1,0 +1,40 @@
+---
+layout: layouts/base.njk
+permalink: /privacy.html
+pageId: legal
+title: Privacy policy
+description: "Privacy policy: how personal data is processed on this website."
+---
+<section class="page-head">
+    <div class="container container--narrow">
+        <p class="eyebrow">Datenschutz</p>
+        <h1 class="page-head__title">Privacy policy</h1>
+        <p class="page-head__lead">Last updated: {{ site.legal.lastUpdated }}</p>
+    </div>
+</section>
+
+<section class="section section--tight">
+    <div class="container container--narrow prose legal">
+        <h2>1. Controller</h2>
+        <p>
+            The controller responsible for data processing on this website within the meaning of the GDPR is:<br>
+            {{ site.legal.name }}, {{ site.legal.street }}, {{ site.legal.city }}, {{ site.legal.country }}<br>
+            Email: <a href="mailto:{{ site.legal.email }}">{{ site.legal.email }}</a>
+        </p>
+
+        <h2>2. Hosting and server log files</h2>
+        <p>I run this website myself on a virtual private server rented from {{ site.legal.hoster }}. IONOS processes data on my behalf as a processor (Art. 28 GDPR). When you visit the website, the web server automatically stores information that your browser transmits, such as IP address, date and time of the request, requested page, referrer URL and browser type. This data is required to deliver the website securely and is processed on the basis of Art. 6 (1) (f) GDPR. Log files are deleted after a short period unless further retention is required for security reasons.</p>
+
+        <h2>3. Contact form</h2>
+        <p>If you send me a message via the contact form, the data you enter (name, email address and message) is processed to handle your request and is transmitted to my mailbox by email. My mailbox is also provided by IONOS SE (address in section 2), which processes this data on my behalf as a processor (Art. 28 GDPR). The legal basis is Art. 6 (1) (b) GDPR if your request relates to a contract, otherwise Art. 6 (1) (f) GDPR. Your data will be deleted once your request has been fully dealt with, unless statutory retention obligations apply.</p>
+
+        <h2>4. Spam protection (ALTCHA)</h2>
+        <p>To protect the contact form against spam and automated abuse, this website uses ALTCHA, which I host myself on my own server. No third-party service is involved. When you start using the form, your browser requests a computing task from my server and solves it in the background (proof of work). The solution is sent along with your message and verified on my server. ALTCHA does not set cookies and does not track you. To limit abuse, your IP address is also processed temporarily to restrict the number of requests. The legal basis is Art. 6 (1) (f) GDPR; my legitimate interest is protecting the website from abusive automated submissions.</p>
+
+        <h2>5. Fonts and cookies</h2>
+        <p>All fonts are hosted locally on this server; no connection to external font providers is made. This website does not set any cookies and does not use any analytics or tracking tools.</p>
+
+        <h2>6. Your rights</h2>
+        <p>You have the right to access, rectification, erasure, restriction of processing, data portability and to object to processing of your personal data (Art. 15–21 GDPR). You also have the right to lodge a complaint with a data protection supervisory authority.</p>
+    </div>
+</section>

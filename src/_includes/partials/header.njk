@@ -1,0 +1,19 @@
+{%- set navItems = [
+    { id: "home", label: "Home", url: "/" },
+    { id: "about", label: "About", url: "/about.html" },
+    { id: "projects", label: "Projects", url: "/projects.html" },
+    { id: "contact", label: "Contact", url: "/contact.html" }
+] %}
+<header class="site-header">
+    <div class="container site-header__inner">
+        <a class="brand" href="/" aria-label="{{ site.name }}, home">
+            <span class="brand__mark" aria-hidden="true">{{ site.initials }}</span>
+            <span class="brand__name">{{ site.name }}</span>
+        </a>
+        <nav class="nav" aria-label="Main">
+            {%- for item in navItems %}
+            <a class="nav__item{% if pageId == item.id %} is-active{% endif %}" href="{{ item.url }}"{% if pageId == item.id %} aria-current="page"{% endif %}>{{ item.label }}</a>
+            {%- endfor %}
+        </nav>
+    </div>
+</header>

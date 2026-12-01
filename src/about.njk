@@ -1,0 +1,111 @@
+---
+layout: layouts/base.njk
+permalink: /about.html
+pageId: about
+title: About
+description: "About Florian Velser: developer with 8+ years of experience in web development, Python, IoT and DevOps."
+---
+{%- from "partials/icons.njk" import icon %}
+
+<section class="page-head">
+    <div class="container">
+        <p class="eyebrow">About</p>
+        <h1 class="page-head__title">Turning ideas into <span class="accent">code</span>.</h1>
+    </div>
+</section>
+
+<section class="section section--tight">
+    <div class="container about">
+        <div class="about__text prose">
+            <p class="lead">I'm a developer who loves turning ideas into code - and I've been at it for over 8 years!</p>
+            <p>Whether it's building websites that look good and work like a charm, wrangling databases, or writing Python
+                scripts that make life easier (because why do it manually?), I'm all in. I geek out over clean code,
+                slick designs, and finding the perfect GIF for every occasion. Always learning, always coding -
+                let's make the internet a cooler place together! 🚀 💻</p>
+        </div>
+
+        <aside class="profile">
+            <div class="profile__photo">
+                {%- if site.portrait %}
+                <img src="{{ site.portrait }}" alt="Portrait of {{ site.name }}" width="480" height="480">
+                {%- else %}
+                <span class="profile__monogram" aria-hidden="true">{{ site.initials }}</span>
+                {%- endif %}
+            </div>
+            <div class="profile__body">
+                <p class="profile__name">{{ site.name }}</p>
+                <p class="profile__role">{{ site.role }}</p>
+                <dl class="facts">
+                    <div><dt>Location</dt><dd>{{ site.location }}</dd></div>
+                    <div><dt>Experience</dt><dd>{{ site.yearsCoding }} years</dd></div>
+                    <div><dt>Languages</dt><dd>{{ site.languages | join(", ") }}</dd></div>
+                    <div><dt>Status</dt><dd class="status{% if not site.availability.open %} is-busy{% endif %}"><span class="led" aria-hidden="true"></span>{{ site.availability.label }}</dd></div>
+                </dl>
+                <div class="profile__actions">
+                    {%- if site.cv %}
+                    <a class="button button--solid button--small" href="{{ site.cv }}" download>{{ icon("download", 16) }} Download CV</a>
+                    {%- endif %}
+                    {%- if site.social.github %}
+                    <a class="icon-button" href="{{ site.social.github }}" target="_blank" rel="noopener" aria-label="GitHub">{{ icon("github", 18) }}</a>
+                    {%- endif %}
+                    {%- if site.social.linkedin %}
+                    <a class="icon-button" href="{{ site.social.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn">{{ icon("linkedin", 18) }}</a>
+                    {%- endif %}
+                </div>
+            </div>
+        </aside>
+    </div>
+</section>
+
+<section class="section" aria-labelledby="journey-title">
+    <div class="container">
+        <header class="section__head">
+            <p class="eyebrow"><span class="eyebrow__num">01</span>Journey</p>
+            <h2 id="journey-title" class="section__title">Experience &amp; education</h2>
+        </header>
+        <div class="journey">
+            {%- for column in [
+                { label: "Experience", entries: career.experience },
+                { label: "Education", entries: career.education }
+            ] %}
+            <div class="journey__col">
+                <h3 class="journey__label">{{ column.label }}</h3>
+                <ol class="timeline">
+                    {%- for entry in column.entries %}
+                    <li class="timeline__item reveal">
+                        <p class="timeline__period">{{ entry.period }}</p>
+                        <h4 class="timeline__title">{{ entry.title }}</h4>
+                        <p class="timeline__org">{{ entry.org }}</p>
+                        {%- if entry.text %}<p class="timeline__text">{{ entry.text }}</p>{% endif %}
+                    </li>
+                    {%- endfor %}
+                </ol>
+            </div>
+            {%- endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section" aria-labelledby="skills-title">
+    <div class="container">
+        <header class="section__head">
+            <p class="eyebrow"><span class="eyebrow__num">02</span>Toolbox</p>
+            <h2 id="skills-title" class="section__title">Skills</h2>
+        </header>
+        <div class="skills">
+            {%- for group in skills %}
+            <div class="skills__group reveal">
+                <h3 class="skills__label">{{ group.group }}</h3>
+                <ul class="skills__list">
+                    {%- for skill in group.items %}
+                    <li class="skill"{% if skill.hint %} title="{{ skill.hint }}"{% endif %}>
+                        <span class="skill__icon"><img eleventy:ignore src="/images/{{ skill.icon }}" alt="" width="28" height="28" loading="lazy"></span>
+                        <span class="skill__name">{{ skill.name }}</span>
+                    </li>
+                    {%- endfor %}
+                </ul>
+            </div>
+            {%- endfor %}
+        </div>
+    </div>
+</section>

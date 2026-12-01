@@ -1,6 +1,9 @@
 ---
 title: "CI/CD Pipeline and Infrastructure as Code"
 image: "projects/images/infrastructure.png"
+category: "DevOps"
+stack: ["GitHub Actions", "Docker", "Traefik", "Trivy", "Watchtower"]
+featured: true
 description: "Automated a full CI/CD pipeline using GitHub Actions and Watchtower for containerized deployments. I modularized the infrastructure by migrating to a version-controlled 'Service Include' architecture, significantly reducing manual overhead and improving system maintainability."
 ---
 

@@ -1,0 +1,32 @@
+{%- from "partials/icons.njk" import icon %}
+<footer class="site-footer">
+    {%- if pageId != "contact" %}
+    <section class="container cta" aria-labelledby="cta-title">
+        <div class="cta__signal" aria-hidden="true"></div>
+        <div class="cta__body">
+            <p class="eyebrow">Next step</p>
+            <h2 id="cta-title" class="cta__title">Have an idea worth building?<br><span class="accent">Let's talk.</span></h2>
+        </div>
+        <a class="button button--solid" href="/contact.html">Get in touch {{ icon("arrow", 18) }}</a>
+    </section>
+    {%- endif %}
+
+    <div class="container site-footer__bottom">
+        <p class="site-footer__copy">© {{ build.year }} {{ site.name }}</p>
+        <nav class="site-footer__links" aria-label="Footer">
+            <a href="/impressum.html">Legal notice</a>
+            <a href="/privacy.html">Privacy</a>
+        </nav>
+        <div class="socials">
+            {%- if site.social.github %}
+            <a class="socials__link" href="{{ site.social.github }}" target="_blank" rel="noopener" aria-label="GitHub">{{ icon("github", 18) }}</a>
+            {%- endif %}
+            {%- if site.social.linkedin %}
+            <a class="socials__link" href="{{ site.social.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn">{{ icon("linkedin", 18) }}</a>
+            {%- endif %}
+            {%- if site.social.email %}
+            <a class="socials__link" href="mailto:{{ site.social.email }}" aria-label="Email">{{ icon("mail", 18) }}</a>
+            {%- endif %}
+        </div>
+    </div>
+</footer>
