@@ -1,8 +1,10 @@
 ---
 title: "Desk Display for Environmental Monitoring"
 image: "projects/images/desk-display.jpg"
+category: "IoT & Hardware"
+stack: ["ESP8266", "ESPHome", "Home Assistant", "FreeCAD", "3D Printing"]
+featured: true
 description: "Designed and built a compact ESP8266-based desk display that provides real-time visibility of environmental data from a separate Home Assistant monitoring station. The project combines embedded development, custom UI design, iterative CAD prototyping in FreeCAD, and 3D printing to transform a breadboard prototype into a polished everyday device."
-order: 2
 ---
 
 <p><strong>Short description:</strong></p>

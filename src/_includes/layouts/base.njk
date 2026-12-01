@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {%- set pageTitle = (title + " — " + site.name) if title else (site.name + " — " + site.role) %}
+    {%- set pageDescription = description or site.tagline %}
+    {%- set canonical = site.url + (page.url | replace("index.html", "")) %}
+    <title>{{ pageTitle }}</title>
+    <meta name="description" content="{{ pageDescription }}">
+    <link rel="canonical" href="{{ canonical }}">
+    <meta name="theme-color" content="#1d2329">
+    <meta name="color-scheme" content="dark">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ site.name }}">
+    <meta property="og:title" content="{{ pageTitle }}">
+    <meta property="og:description" content="{{ pageDescription }}">
+    <meta property="og:url" content="{{ canonical }}">
+    <meta property="og:locale" content="{{ site.locale }}">
+    <meta name="twitter:card" content="summary">
+    {%- if noindex %}
+    <meta name="robots" content="noindex">
+    {%- endif %}
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="preload" href="/fonts/montserrat-var.woff2" as="font" type="font/woff2" crossorigin>
+    <script>document.documentElement.classList.add("js")</script>
+    <link rel="stylesheet" href="{{ '/index.css' | assetUrl }}">
+    <script src="{{ '/main.js' | assetUrl }}" defer></script>
+    {% block head %}{% endblock %}
+</head>
+
+<body class="page-{{ pageId or 'default' }}">
+    <a class="skip-link" href="#main">Skip to content</a>
+    {% include "partials/header.njk" %}
+
+    <main id="main">
+        {{ content | safe }}
+    </main>
+
+    {% include "partials/footer.njk" %}
+</body>
+
+</html>

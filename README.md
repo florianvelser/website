@@ -9,9 +9,9 @@ Dabei kommen folgende Komponenten zum Einsatz:
 
 ### 1. Frontend / Webserver (Nginx)
 Das Frontend wird mittels eines Multi-Stage Docker Builds (`Dockerfile` im Root) paketiert:
-- **Build Stage (Node.js):** Hier werden im Vorfeld Skripte zur Konvertierung ausgeführt (z.B. Bilder nach AVIF umwandeln oder CSS minifizieren). Dieses Setup nutzt Docker Caching intensiv, sodass Abhängigkeitsinstallationen nur bei Änderungen neu durchgeführt werden.
+- **Build Stage (Node.js):** Hier werden im Vorfeld das CSS minifiziert und die Seite gebaut. Dabei erzeugt `eleventy-img` aus den Projektbildern AVIF- und WebP-Dateien in mehreren Größen. Dieses Setup nutzt Docker Caching intensiv, sodass Abhängigkeitsinstallationen nur bei Änderungen neu durchgeführt werden.
 - **Runtime Stage (Nginx unprivileged):** Die resultierenden statischen Artefakte werden in einem sehr leichtgewichtigen und sicheren Nginx aus dem offiziellen `nginxinc/nginx-unprivileged` Image geliefert. Der Server läuft nicht als `root`, sondern out-of-the-box als unprivilegierter Nutzer auf Port 8080. 
-- **Nginx Config (`nginx.conf`):** Der Nginx dient als Reverse Proxy und liefert statische Dateien. Er wurde mit **Gzip-Kompression** aufgewertet und fügt wichtige **Security Headers** (`X-Frame-Options`, `X-XSS-Protection`, etc.) sowie **Caching-Header** für Bilder und konvertierte Assets hinzu. Aufrufe an das Kontaktformular (`/contact-form`) leitet er transparent und mit den wichtigen Forwarded-Headern an das Backend weiter.
+- **Nginx Config (`nginx.conf`):** Der Nginx dient als Reverse Proxy und liefert statische Dateien. Er wurde mit **Gzip-Kompression** aufgewertet und fügt wichtige **Security Headers** (`X-Frame-Options`, `X-XSS-Protection`, etc.) sowie **Caching-Header** je nach Pfad hinzu. Aufrufe an das Kontaktformular (`/contact-form`) leitet er transparent und mit den wichtigen Forwarded-Headern an das Backend weiter.
 
 ### 2. Backend (Node.js)
 Das Backend (`backend/Dockerfile`) ist ein eigenständiger Service, der API-Anfragen entgegennimmt. 

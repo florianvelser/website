@@ -1,6 +1,9 @@
 ---
 title: "Automotive IoT: Reverse-Engineering & Telemetry Integration"
 image: "projects/images/automotive_iot.png"
+category: "IoT & Hardware"
+stack: ["CAN-Bus", "MQTT", "WireGuard", "Home Assistant", "LLM"]
+featured: true
 description: "Extracted real-time vehicle telemetry by reverse-engineering a proprietary CAN-Bus network through a 100% reversible hardware harness. Developed a secure WireGuard VPN and MQTT pipeline to stream live diagnostics into a Home Assistant smart dashboard, leveraging LLMs for automated payload analysis."
 ---
 

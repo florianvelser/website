@@ -1,64 +1,86 @@
 ---
+layout: layouts/base.njk
 permalink: /projects.html
+pageId: projects
+title: Projects
+description: "Selected projects by Florian Velser: web applications, IoT devices, AI tools and DevOps infrastructure."
 ---
-<!DOCTYPE html>
-<html lang="en">
+{%- from "partials/icons.njk" import icon %}
+{%- set categories = collections.projects | projectCategories %}
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projects</title>
-    <link rel="preload" href="./Montserrat/woff/Montserrat-Regular-subset.woff" as="font" type="font/woff" crossorigin>
-    <link rel="preload" href="./Montserrat/woff/Montserrat-Medium-subset.woff" as="font" type="font/woff" crossorigin>
-    <link rel="preload" href="./Montserrat/woff/Montserrat-Bold-subset.woff" as="font" type="font/woff" crossorigin>
-    <link rel="stylesheet" href="index.css">
-</head>
-
-<body>
-    <div class="header">
-        <a class="item" href="/">Home</a>
-        <a class="item" href="about.html">About</a>
-        <div class="item active">Projects</div>
-        <a class="item" href="contact.html">Contact</a>
+<section class="page-head">
+    <div class="container">
+        <p class="eyebrow">Projects</p>
+        <h1 class="page-head__title">Things I've <span class="accent">built</span>.</h1>
+        <p class="page-head__lead">A selection of {{ collections.projects.length }} projects across web development, hardware, machine learning and infrastructure. Click any project for the full case study.</p>
     </div>
-    <div class="content">
-        <div class="card">
-            <div class="left">
-                <div class="title">Projects</div>
-                <div class="projects">
-                    {% for project in collections.projects %}
-                        <label for="modal-{{ loop.index }}" class="project-trigger">
-                            <div class="project">
-                                <div class="image_wrapper" style="background-image: url('{{ project.data.image }}')"></div>
-                                <div class="column">
-                                    <div class="name">{{ project.data.title }}</div>
-                                    <div class="description">{{ project.data.description | markdown | safe }}</div>
-                                </div>
-                            </div>
-                        </label>
-                        <input type="checkbox" id="modal-{{ loop.index }}" class="modal-checkbox">
-                        <div class="modal">
-                            <div class="modal-backdrop"><label for="modal-{{ loop.index }}"></label></div>
-                            <div class="modal-content">
-                                <label for="modal-{{ loop.index }}" class="modal-close">&times;</label>
-                                <div class="modal-header">
-                                    <img src="{{ project.data.image }}" alt="">
-                                    <h2>{{ project.data.title }}</h2>
-                                </div>
-                                <div class="modal-body">
-                                    {{ project.content | safe }}
-                                </div>
-                            </div>
-                        </div>
+</section>
 
-                        {% if not loop.last %}
-                            <div class="hline"></div>
-                        {% endif %}
-                    {% endfor %}
+<section class="section section--tight">
+    <div class="container">
+        <div class="filters" role="toolbar" aria-label="Filter projects by category" hidden>
+            <button class="filters__chip is-active" type="button" data-filter="all" aria-pressed="true">All <span>{{ collections.projects.length }}</span></button>
+            {%- for category in categories %}
+            <button class="filters__chip" type="button" data-filter="{{ category | slugify }}" aria-pressed="false">{{ category }}</button>
+            {%- endfor %}
+        </div>
+
+        <div class="projects-grid">
+            {%- for project in collections.projects %}
+            {%- set slug = project.fileSlug %}
+            <div class="project" data-category="{{ project.data.category | slugify }}">
+                <input type="checkbox" id="modal-{{ slug }}" class="modal-checkbox" data-slug="{{ slug }}" aria-label="Open details: {{ project.data.title }}">
+                <label for="modal-{{ slug }}" class="card project__trigger">
+                    <div class="card__media">
+                        <img src="/{{ project.data.image }}" alt=""
+                            sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 380px"
+                            {% if loop.first %}loading="eager" fetchpriority="high"{% endif %}>
+                        <span class="card__index" aria-hidden="true">{{ loop.index | pad }}</span>
+                    </div>
+                    <div class="card__body">
+                        <p class="card__meta">{{ project.data.category }}</p>
+                        <h2 class="card__title">{{ project.data.title }}</h2>
+                        <p class="card__text">{{ project.data.description | markdownPlain | safe }}</p>
+                        {%- if project.data.stack %}
+                        <ul class="chips" aria-label="Tech stack">
+                            {%- for tech in project.data.stack %}<li>{{ tech }}</li>{% endfor %}
+                        </ul>
+                        {%- endif %}
+                        <span class="card__more">Read case study {{ icon("arrow", 16) }}</span>
+                    </div>
+                </label>
+
+                <div class="modal" role="dialog" aria-modal="true" aria-labelledby="title-{{ slug }}">
+                    <label class="modal__backdrop" for="modal-{{ slug }}" aria-hidden="true"></label>
+                    <article class="modal__panel">
+                        <label for="modal-{{ slug }}" class="modal__close" title="Close">{{ icon("close", 20) }}<span class="sr-only">Close</span></label>
+                        <div class="modal__media">
+                            <img src="/{{ project.data.image }}" alt="Screenshot of {{ project.data.title }}"
+                                sizes="(max-width: 952px) 96vw, 920px">
+                        </div>
+                        <header class="modal__head">
+                            <p class="card__meta">{{ project.data.category }}</p>
+                            <h2 id="title-{{ slug }}" class="modal__title">{{ project.data.title }}</h2>
+                            {%- if project.data.stack %}
+                            <ul class="chips" aria-label="Tech stack">
+                                {%- for tech in project.data.stack %}<li>{{ tech }}</li>{% endfor %}
+                            </ul>
+                            {%- endif %}
+                            {%- if project.data.links %}
+                            <div class="modal__links">
+                                {%- for link in project.data.links %}
+                                <a class="button button--solid button--small" href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }} {{ icon("external", 16) }}</a>
+                                {%- endfor %}
+                            </div>
+                            {%- endif %}
+                        </header>
+                        <div class="modal__body prose">
+                            {{ project.content | safe }}
+                        </div>
+                    </article>
                 </div>
             </div>
+            {%- endfor %}
         </div>
     </div>
-</body>
-
-</html>
+</section>

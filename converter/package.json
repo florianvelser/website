@@ -1,14 +1,12 @@
 {
-    "name": "image-converter",
+    "name": "css-minifier",
     "version": "1.0.0",
-    "description": "Convert images to AVIF, WebP and thumbnails during Docker build.",
-    "main": "convert.js",
+    "description": "Minify CSS during the Docker build.",
+    "main": "minify-css.js",
     "scripts": {
-        "convert": "node convert.js",
         "minify-css": "node minify-css.js"
     },
     "dependencies": {
-        "sharp": "^0.35.5",
         "clean-css": "^5.3.2"
     }
 }

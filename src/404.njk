@@ -1,0 +1,26 @@
+---
+layout: layouts/base.njk
+permalink: /404.html
+pageId: notfound
+title: Page not found
+noindex: true
+eleventyExcludeFromCollections: true
+---
+{%- from "partials/icons.njk" import icon %}
+<section class="notfound">
+    <div class="container">
+        <div class="oled oled--compact">
+            <div class="oled__screen">
+                <p><span class="oled__prompt">$</span> curl -I this-page</p>
+                <p class="oled__out oled__err">HTTP/1.1 404 Not Found</p>
+                <p><span class="oled__prompt">$</span> <span class="oled__cursor" aria-hidden="true"></span></p>
+            </div>
+        </div>
+        <h1 class="page-head__title">This page took a <span class="accent">wrong turn</span>.</h1>
+        <p class="page-head__lead">The page you're looking for doesn't exist or has been moved.</p>
+        <div class="hero__actions">
+            <a class="button button--solid" href="/">Back to home {{ icon("arrow", 18) }}</a>
+            <a class="button" href="/projects.html">View projects</a>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,56 @@
+---
+layout: layouts/base.njk
+permalink: /impressum.html
+pageId: legal
+title: Legal notice
+description: "Legal notice (Impressum) according to § 5 DDG."
+---
+<section class="page-head">
+    <div class="container container--narrow">
+        <p class="eyebrow">Impressum</p>
+        <h1 class="page-head__title">Legal notice</h1>
+    </div>
+</section>
+
+<section class="section section--tight">
+    <div class="container container--narrow prose legal">
+        <h2>Information according to § 5 DDG</h2>
+        <p>
+            {{ site.legal.name }}<br>
+            {{ site.legal.street }}<br>
+            {{ site.legal.city }}<br>
+            {{ site.legal.country }}
+        </p>
+
+        <h2>Contact</h2>
+        <p>
+            Email: <a href="mailto:{{ site.legal.email }}">{{ site.legal.email }}</a>
+            {%- if site.legal.phone %}<br>Phone: {{ site.legal.phone }}{% endif %}
+        </p>
+
+        {%- if site.legal.vatId or site.legal.businessId %}
+
+        <h2>Identification numbers</h2>
+        <p>
+            {%- if site.legal.vatId %}VAT ID according to § 27a UStG: {{ site.legal.vatId }}{% endif %}
+            {%- if site.legal.vatId and site.legal.businessId %}<br>{% endif %}
+            {%- if site.legal.businessId %}Business identification number according to § 139c AO: {{ site.legal.businessId }}{% endif %}
+        </p>
+        {%- endif %}
+
+        <h2>Responsible for content according to § 18 (2) MStV</h2>
+        <p>
+            {{ site.legal.name }}<br>
+            {{ site.legal.street }}, {{ site.legal.city }}
+        </p>
+
+        <h2>Liability for content</h2>
+        <p>The contents of this website have been created with the greatest possible care. However, I cannot guarantee that the contents are accurate, complete or up to date. As a service provider I am responsible for my own content on these pages in accordance with general law.</p>
+
+        <h2>Liability for links</h2>
+        <p>This website contains links to external websites of third parties over whose content I have no influence. The respective provider or operator of the linked pages is always responsible for their content. If I become aware of any legal infringements, I will remove such links immediately.</p>
+
+        <h2>Copyright</h2>
+        <p>The content and works created by the site operator on these pages are subject to German copyright law. Third-party logos and trademarks shown on this site remain the property of their respective owners.</p>
+    </div>
+</section>
